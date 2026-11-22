@@ -41,23 +41,13 @@ pub async fn health(State(state): State<Arc<AppState>>) -> impl IntoResponse {
 }
 
 pub async fn get_models(State(state): State<Arc<AppState>>) -> impl IntoResponse {
+    let catalog = crate::gw::MultiModelRouter::list_catalog(&state.config);
     Json(json!({
-        "models": [
-            {
-                "id": state.config.model_fast,
-                "tier": "Tier 1: High-Speed Triage & Logistics",
-                "recommended_for": ["Triage", "Logistics Tracking", "Safety Guardian"]
-            },
-            {
-                "id": state.config.model_standard,
-                "tier": "Tier 2: Structured Execution & Extraction",
-                "recommended_for": ["Consultative Sales", "Address Parsing", "Payment Verification"]
-            },
-            {
-                "id": state.config.model_reasoning,
-                "tier": "Tier 3: Deep Analytical Reasoning",
-                "recommended_for": ["Inventory Forecasting", "Executive Morning Briefings"]
-            }
-        ]
+        "models": catalog,
+        "tiers": {
+            "tier_1_fast": state.config.model_fast,
+            "tier_2_standard": state.config.model_standard,
+            "tier_3_reasoning": state.config.model_reasoning
+        }
     }))
 }

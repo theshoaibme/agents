@@ -37,6 +37,7 @@ async fn main() -> anyhow::Result<()> {
         config: config.clone(),
         orchestrator,
         sim_store: agent::call::new_shared_store(),
+        memory_store: agent::session::SessionMemoryStore::new(),
     });
 
     let cors = CorsLayer::new()

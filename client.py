@@ -42,43 +42,42 @@ class AgentRouterClient:
         system: Optional[str] = None,
         max_tokens: Optional[int] = None,
         temperature: float = 0.7,
+        provider: Optional[str] = None,
     ) -> str:
         """
-        Generates a completion using AgentRouter's /v1/messages endpoint (compatible with gpt-6.1-sol, gpt-6-astra, gpt-5.6-sol).
+        Generates a completion using the multi-model provider router (AgentRouter, OpenAI-compatible, Groq, Gemini, Ollama).
         """
-        payload: Dict[str, Any] = {
-            "model": model,
-            "messages": messages,
-            "max_tokens": max_tokens or settings.MAX_TOKENS_DEFAULT,
-        }
-        # Only attach temperature if model allows it (Sol & Astra models reject custom temperature)
-        if temperature is not None and not any(k in model.lower() for k in ["sol", "astra", "reason", "6.1"]):
-            payload["temperature"] = temperature
-        if system:
-            payload["system"] = system
+        from providers.router import model_router
 
-        async with httpx.AsyncClient(timeout=self.timeout) as client:
-            url = f"{self.base_url}/messages"
-            response = await client.post(url, headers=self.headers, json=payload)
+        return await model_router.generate_message(
+            model=model,
+            messages=messages,
+            system=system,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            provider=provider,
+        )
 
-            if response.status_code != 200:
-                logger.error(
-                    "AgentRouter error [%s]: %s", response.status_code, response.text
-                )
-                raise RuntimeError(
-                    f"AgentRouter request failed ({response.status_code}): {response.text}"
-                )
+    async def stream_message(
+        self,
+        model: str,
+        messages: List[Dict[str, str]],
+        system: Optional[str] = None,
+        max_tokens: Optional[int] = None,
+        temperature: float = 0.7,
+        provider: Optional[str] = None,
+    ):
+        from providers.router import model_router
 
-            data = response.json()
-            content_blocks = data.get("content", [])
-            if not content_blocks:
-                return ""
-            texts = [
-                b.get("text", "")
-                for b in content_blocks
-                if isinstance(b, dict) and b.get("text")
-            ]
-            return "".join(texts) if texts else ""
+        async for chunk in model_router.stream_message(
+            model=model,
+            messages=messages,
+            system=system,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            provider=provider,
+        ):
+            yield chunk
 
     async def generate_json(
         self,

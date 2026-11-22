@@ -290,8 +290,47 @@ class AgentOrchestrator:
         if session_id:
             ctx["portal_max_steps"] = 2
 
+        # Explicit model/provider override from API request
+        if ctx.get("model"):
+            ctx["preferred_model"] = str(ctx["model"])
+        if ctx.get("provider"):
+            ctx["preferred_provider"] = str(ctx["provider"])
+
+        # 3-Tier Returning-Customer Memory & O(1) Content-Click Anchor
+        tenant_id = str(ctx.get("tenant_id") or "default")
+        customer_id = str(ctx.get("customer_id") or ctx.get("sender_id") or "").strip()
+        channel = str(ctx.get("channel") or "messenger")
+        ref_id = ctx.get("ref_id")
+        if customer_id:
+            try:
+                from memory.tiers import get_memory_store
+
+                mem_store = get_memory_store()
+                ctx["memory_context"] = mem_store.build_lean_context(
+                    tenant_id=tenant_id,
+                    customer_id=customer_id,
+                    query=working_input,
+                    channel=channel,
+                    ref_id=str(ref_id) if ref_id else None,
+                )
+            except Exception as exc:
+                logger.warning("3-tier memory load failed: %s", exc)
+
         # 2. Execute selected agent
         agent_result = await agent.execute(working_input, ctx)
+
+        # Persist turn into Tier-1 Hot Memory
+        if customer_id:
+            try:
+                from memory.tiers import get_memory_store
+
+                mem_store = get_memory_store()
+                mem_store.append_turn(tenant_id, customer_id, "user", working_input, channel=channel)
+                reply_text = str(agent_result.get("output") or agent_result.get("reply") or "")
+                if reply_text:
+                    mem_store.append_turn(tenant_id, customer_id, "assistant", reply_text, channel=channel)
+            except Exception as exc:
+                logger.warning("3-tier memory append failed: %s", exc)
 
         # 3. Add orchestration metadata
         total_time = round((time.time() - start_time) * 1000, 2)

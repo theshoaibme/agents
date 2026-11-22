@@ -118,8 +118,28 @@ class MemoryFacade:
         self._stats.turns = len(self._turns)
         return self._stats
 
-    def context_block(self) -> dict[str, Any]:
+    def context_block(
+        self,
+        tenant_id: Optional[str] = None,
+        customer_id: Optional[str] = None,
+        channel: str = "messenger",
+        ref_id: Optional[str] = None,
+        query: str = "",
+    ) -> dict[str, Any]:
         """Payload for agent ctx / graph nodes — keeps prompts lean."""
+        if tenant_id and customer_id:
+            try:
+                from memory.tiers import get_memory_store
+
+                return get_memory_store().build_lean_context(
+                    tenant_id=tenant_id,
+                    customer_id=customer_id,
+                    query=query,
+                    channel=channel,
+                    ref_id=ref_id,
+                )
+            except Exception:
+                pass
         self.optimize()
         return {
             "memory_provider": self.kind,

@@ -335,3 +335,54 @@ pub async fn verify_payment_screenshot() -> impl IntoResponse {
         "is_verified": true
     }))
 }
+
+#[derive(Deserialize)]
+pub struct MemoryQuery {
+    pub channel: Option<String>,
+    pub ref_id: Option<String>,
+    pub query: Option<String>,
+}
+
+pub async fn get_customer_memory(
+    State(state): State<Arc<AppState>>,
+    tenant: TenantContext,
+    axum::extract::Path(customer_id): axum::extract::Path<String>,
+    axum::extract::Query(q): axum::extract::Query<MemoryQuery>,
+) -> impl IntoResponse {
+    let channel = q.channel.as_deref().unwrap_or("messenger");
+    let anchor = match q.ref_id.as_deref() {
+        Some(r) => state.memory_store.get_anchor(&tenant.tenant_id, r).await,
+        None => None,
+    };
+    let hot_turns = state
+        .memory_store
+        .get_hot_turns(&tenant.tenant_id, channel, &customer_id)
+        .await;
+    let episodes = if anchor.is_some() {
+        Vec::new()
+    } else {
+        state
+            .memory_store
+            .search_episodes(&tenant.tenant_id, &customer_id, q.query.as_deref().unwrap_or(""), 3)
+            .await
+    };
+
+    Json(json!({
+        "memory_mode": if anchor.is_some() { "anchor_o1" } else if !episodes.is_empty() { "hot_plus_episodes" } else { "hot_only" },
+        "anchor": anchor,
+        "recent_turns": hot_turns,
+        "recalled_episodes": episodes
+    }))
+}
+
+pub async fn put_content_anchor(
+    State(state): State<Arc<AppState>>,
+    tenant: TenantContext,
+    Json(mut anchor): Json<crate::session::ContentAnchor>,
+) -> impl IntoResponse {
+    if anchor.tenant_id.is_empty() {
+        anchor.tenant_id = tenant.tenant_id;
+    }
+    state.memory_store.put_anchor(anchor.clone()).await;
+    Json(json!({ "ok": true, "anchor": anchor }))
+}

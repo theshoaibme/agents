@@ -329,15 +329,29 @@ impl AgentOrchestrator {
             ));
         }
 
-        // 2. Resolve target agent & model (skip router LLM when agent_type is set)
+        // 2. Resolve target agent & model (fast-path local hint before router LLM)
+        let fast_decision = super::fast_path::evaluate_fast_path(&sanitized_input);
         let target_agent = match specified_agent {
             Some(a) if !a.trim().is_empty() => a.trim().to_lowercase(),
             _ if portal_turn => "orchestrator".to_string(),
-            _ => self.route_task(&sanitized_input, ctx).await,
+            _ => match fast_decision.hinted_agent.clone() {
+                Some(hinted) => hinted,
+                None => self.route_task(&sanitized_input, ctx).await,
+            },
         };
 
-        let model_name = if portal_turn {
+        let explicit_model = session
+            .get("model")
+            .and_then(|v| v.as_str())
+            .map(|s| s.trim().to_string())
+            .filter(|s| !s.is_empty());
+
+        let model_name = if let Some(m) = explicit_model {
+            m
+        } else if portal_turn {
             self.get_model_for_agent_portal(&target_agent).to_string()
+        } else if fast_decision.is_fast {
+            self.gateway.default_fast_model.clone()
         } else {
             self.get_model_for_agent(&target_agent).to_string()
         };

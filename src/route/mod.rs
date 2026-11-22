@@ -16,6 +16,7 @@ pub struct AppState {
     pub config: Arc<AppConfig>,
     pub orchestrator: Arc<AgentOrchestrator>,
     pub sim_store: SharedSimStore,
+    pub memory_store: crate::session::SessionMemoryStore,
 }
 
 pub fn create_router(state: Arc<AppState>) -> Router {
@@ -40,6 +41,9 @@ pub fn create_router(state: Arc<AppState>) -> Router {
         .route("/api/multimodal/v1/vision/verify-payment", post(ai::verify_payment_screenshot))
         .route("/api/v1/inventory/forecast", post(ai::forecast_inventory))
         .route("/api/ai/v1/agent/inventory-forecast", post(ai::forecast_inventory))
+        // 3-Tier Memory & Content-Click Anchor endpoints
+        .route("/api/ai/v1/memory/{customer_id}", get(ai::get_customer_memory))
+        .route("/api/ai/v1/memory/anchor", post(ai::put_content_anchor))
         // Facebook Omnichannel Webhook endpoints
         .route(
             "/api/v1/webhooks/facebook",
@@ -55,6 +59,11 @@ pub fn create_router(state: Arc<AppState>) -> Router {
         .route("/api/telephony/v1/sim/{id}/hangup", post(call::sim_hangup))
         .route("/api/telephony/v1/sim/{id}", get(call::sim_get))
         .route("/api/telephony/v1/sim/{id}/stream", get(call::sim_ws))
+        // Session-based live voice calling endpoints
+        .route("/api/telephony/v1/calls/session", post(call::sim_start))
+        .route("/api/telephony/v1/calls/session/{id}", get(call::sim_get))
+        .route("/api/telephony/v1/calls/session/{id}/end", post(call::sim_hangup))
+        .route("/api/telephony/v1/calls/{id}/stream", get(call::sim_ws))
         // Marketing & Workflow Automation Scheduling endpoints
         .route("/api/v1/sched/cart-recovery", post(sched::schedule_cart_recovery))
         .route("/api/v1/sched/courier-ndr", post(sched::schedule_courier_ndr))

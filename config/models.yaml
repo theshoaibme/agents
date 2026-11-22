@@ -1,34 +1,122 @@
 defaults:
-  provider: "openai_compatible"
-  base_url_env: "LLM_BASE_URL"
-  api_key_env: "LLM_API_KEY"
+  provider: "agentrouter"
+  base_url_env: "AGENTROUTER_BASE_URL"
+  api_key_env: "AGENTROUTER_API_KEY"
   fallback_use_agentrouter: true
+  timeout_ms: 45000
+
+providers:
+  agentrouter:
+    protocol: "anthropic"
+    base_url_env: "AGENTROUTER_BASE_URL"
+    default_base_url: "https://agentrouter.org/v1"
+    api_key_env: "AGENTROUTER_API_KEY"
+  openai_compatible:
+    protocol: "openai"
+    base_url_env: "LLM_BASE_URL"
+    default_base_url: "https://api.openai.com/v1"
+    api_key_env: "LLM_API_KEY"
+  groq:
+    protocol: "openai"
+    base_url_env: "GROQ_BASE_URL"
+    default_base_url: "https://api.groq.com/openai/v1"
+    api_key_env: "GROQ_API_KEY"
+  gemini:
+    protocol: "gemini"
+    base_url_env: "GEMINI_BASE_URL"
+    default_base_url: "https://generativelanguage.googleapis.com/v1beta"
+    api_key_env: "GEMINI_API_KEY"
+  ollama:
+    protocol: "openai"
+    base_url_env: "OLLAMA_BASE_URL"
+    default_base_url: "http://localhost:11434/v1"
+    api_key_env: "OLLAMA_API_KEY"
+  opencode:
+    protocol: "openai"
+    base_url_env: "OPENCODE_BASE_URL"
+    default_base_url: "https://opencode.ai/zen/v1"
+    api_key_env: "OPENCODE_API_KEY"
 
 models:
   # Dedicated FREE/LIGHTWEIGHT model for fast path ONLY — do not reuse deep models
   fast_free:
+    provider: "groq"
     id_env: "MODEL_FAST_FREE"
-    # Examples when env unset: Groq free-tier style small models
     default_id: "llama-3.1-8b-instant"
     temperature_ref: "fast"
     max_tokens_ref: "fast_max_tokens"
     path: "fast"
     cost_tier: "free_lightweight"
+    capabilities: ["text", "json", "tools"]
+    fallback_ref: "default_fast"
+    timeout_ms: 12000
 
   default_fast:
+    provider: "agentrouter"
     id_env: "MODEL_FAST"
     default_id: "gpt-5.6-sol"
     path: "legacy_fast"
     cost_tier: "paid_or_gateway"
+    capabilities: ["text", "json", "tools"]
+    fallback_ref: "gemini_flash"
+    timeout_ms: 20000
 
   default_standard:
+    provider: "agentrouter"
     id_env: "MODEL_STANDARD"
     default_id: "gpt-6-astra"
     path: "deep"
     cost_tier: "standard"
+    capabilities: ["text", "json", "tools", "vision"]
+    fallback_ref: "gemini_flash"
+    timeout_ms: 45000
 
   default_reasoning:
+    provider: "agentrouter"
     id_env: "MODEL_REASONING"
     default_id: "gpt-6.1-sol"
     path: "reasoning"
     cost_tier: "reasoning"
+    capabilities: ["text", "json", "tools"]
+    fallback_ref: "default_standard"
+    timeout_ms: 60000
+
+  gemini_flash:
+    provider: "gemini"
+    id_env: "MODEL_GEMINI_FLASH"
+    default_id: "gemini-2.5-flash"
+    path: "fast"
+    cost_tier: "standard"
+    capabilities: ["text", "json", "vision", "audio", "tools"]
+    fallback_ref: "default_fast"
+    timeout_ms: 25000
+
+  openai_gpt4o_mini:
+    provider: "openai_compatible"
+    id_env: "MODEL_OPENAI_MINI"
+    default_id: "gpt-4o-mini"
+    path: "fast"
+    cost_tier: "standard"
+    capabilities: ["text", "json", "vision", "tools"]
+    fallback_ref: "default_fast"
+    timeout_ms: 25000
+
+  local_ollama:
+    provider: "ollama"
+    id_env: "MODEL_OLLAMA"
+    default_id: "qwen2.5-coder:7b"
+    path: "fast"
+    cost_tier: "free_local"
+    capabilities: ["text", "json"]
+    fallback_ref: "default_fast"
+    timeout_ms: 30000
+
+  opencode_big_pickle:
+    provider: "opencode"
+    id_env: "MODEL_OPENCODE"
+    default_id: "big-pickle"
+    path: "fast"
+    cost_tier: "free_opencode"
+    capabilities: ["text", "json"]
+    fallback_ref: "local_ollama"
+    timeout_ms: 20000

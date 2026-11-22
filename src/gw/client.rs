@@ -9,6 +9,7 @@ use tracing::error;
 #[derive(Clone)]
 pub struct AgentRouterGateway {
     pub client: Client,
+    pub config: AppConfig,
     pub base_url: String,
     pub api_key: String,
     pub default_fast_model: String,
@@ -59,6 +60,7 @@ impl AgentRouterGateway {
 
         Ok(Self {
             client,
+            config: config.clone(),
             base_url: config.agentrouter_base_url.trim_end_matches('/').to_string(),
             api_key: config.agentrouter_api_key.clone(),
             default_fast_model: config.model_fast.clone(),
@@ -75,6 +77,19 @@ impl AgentRouterGateway {
         max_tokens: Option<u32>,
         temperature: Option<f32>,
     ) -> Result<String> {
+        let resolved = super::providers::MultiModelRouter::resolve(model, &self.config);
+        if resolved.provider != "agentrouter" {
+            return super::providers::MultiModelRouter::dispatch_with_fallback(
+                &self.client,
+                &self.config,
+                model,
+                messages,
+                system,
+                max_tokens,
+                temperature,
+            )
+            .await;
+        }
         let url = format!("{}/messages", self.base_url);
 
         let mut payload = json!({
