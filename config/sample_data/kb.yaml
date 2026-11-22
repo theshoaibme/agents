@@ -1,0 +1,10 @@
+articles:
+  - id: faq_delivery
+    title: "Delivery charges inside Dhaka"
+    body: "Inside Dhaka delivery is typically 60 BDT; outside starts at 120 BDT."
+  - id: faq_return
+    title: "Return policy"
+    body: "Unused items can be returned within 7 days with receipt."
+  - id: faq_bkash
+    title: "bKash payment"
+    body: "Send money to merchant wallet and share TrxID in chat for verification."

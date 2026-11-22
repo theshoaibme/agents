@@ -1,0 +1,98 @@
+# Client-side style inputs sourced/adapted from docs/ (RD_MASTER, service 12, SERVICES_ARCHITECTURE)
+# Labels: bn = Bengali script, en = English, mix = Banglish / code-switch (common BD chat)
+cases:
+  - id: docs_banglish_dress
+    source: "docs/RD_MASTER_DOCUMENT.md §3"
+    text: "bhai ei dress ta hobe? delivery koto?"
+    expect_lang: mix
+    expect_route_hint: commerce
+
+  - id: docs_banglish_order_track
+    source: "docs/RD_MASTER_DOCUMENT.md §3.2"
+    text: "amar order ta kothay ase? tracking id ta diben?"
+    expect_lang: mix
+    expect_route_hint: support
+
+  - id: docs_banglish_shirt_stock
+    source: "docs/RD_MASTER_DOCUMENT.md § inbound sales"
+    text: "Ei shirt ta ki blue color M size e ache?"
+    expect_lang: mix
+    expect_route_hint: commerce
+
+  - id: docs_banglish_buy
+    source: "docs/RD_MASTER_DOCUMENT.md §4 few-shot"
+    text: "bhai ami nibo"
+    expect_lang: mix
+    expect_route_hint: commerce
+
+  - id: docs_banglish_price
+    source: "docs/RD_MASTER_DOCUMENT.md §4 few-shot"
+    text: "dam koto"
+    expect_lang: mix
+    expect_route_hint: commerce
+
+  - id: docs_banglish_delivery_fee
+    source: "docs/RD_MASTER_DOCUMENT.md §4 few-shot"
+    text: "delivery charge koto lagbe"
+    expect_lang: mix
+    expect_route_hint: commerce
+
+  - id: docs_banglish_ctg
+    source: "docs/RD_MASTER_DOCUMENT.md §4 few-shot"
+    text: "chittagong e pathate parben?"
+    expect_lang: mix
+    expect_route_hint: commerce
+
+  - id: docs_voice_cod_sample
+    source: "docs/services/12-voice-calling-multimodal-agent-service.md"
+    text: "Haa, pathiye den. Kobe pabo?"
+    expect_lang: mix
+    expect_route_hint: commerce
+
+  - id: docs_bn_script_formal
+    source: "docs/services/12 §2.4 Professional sample"
+    text: "হ্যাঁ, হোয়াটসঅ্যাপে পাঠিয়ে দিন।"
+    expect_lang: bn
+    expect_route_hint: support
+
+  - id: docs_bn_script_lab
+    source: "docs/services/12 §2.4"
+    text: "আপনার ল্যাব টেস্টের রিপোর্ট প্রস্তুত রয়েছে।"
+    expect_lang: bn
+    expect_route_hint: support
+
+  - id: en_plain_pricing
+    source: "synthetic / portal-style"
+    text: "What is the price of the black leather jacket and do you have size M?"
+    expect_lang: en
+    expect_route_hint: commerce
+
+  - id: en_plain_refund
+    source: "synthetic"
+    text: "I want a refund for order 1042, the package never arrived."
+    expect_lang: en
+    expect_route_hint: support
+
+  - id: mix_heavy_switch
+    source: "synthetic BD chat"
+    text: "Bhai আমার order ta cancel করে den, payment bKash e দিসি but product ashe nai"
+    expect_lang: mix
+    expect_route_hint: support
+
+  - id: mix_web_task
+    source: "synthetic WMA"
+    text: "Amar Facebook page e giye latest post ta open kore dekho stock ache kina"
+    expect_lang: mix
+    expect_route_hint: wma
+
+  - id: test_agents_legacy_1
+    source: "agent/test_agents.py"
+    text: "Bhai apnader shop ta kothay? ar eid collection kobe asbe?"
+    expect_lang: mix
+    expect_route_hint: commerce
+
+  - id: test_agents_legacy_2
+    source: "agent/test_agents.py"
+    text: "Ami 2 ta polo shirt nibo. Delivery address: House 42, Road 11, Banani, Dhaka. Phone: 01711223344"
+    expect_lang: mix
+    expect_route_hint: commerce

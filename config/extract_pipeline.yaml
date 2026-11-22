@@ -1,0 +1,66 @@
+# Data extraction pipeline — FAST PATH FIRST, MCP LAST.
+# Stages run in order; first successful stage wins. MCP is fallback only.
+version: 1
+
+stages:
+  - id: db_readonly
+    enabled: true
+    module: tools.extract.db_readonly
+    function: try_extract
+    description: "Allowlisted read-only DB named queries (SELECT templates or Core DB-backed reads)"
+  - id: api_fetch
+    enabled: true
+    module: tools.extract.api_fetch
+    function: try_extract
+    description: "Direct Core/dashboard API fetch (path allowlist)"
+  - id: mcp
+    enabled: true
+    module: tools.extract.mcp_fallback
+    function: try_extract
+    is_fallback: true
+    description: "MCP tool call — only if db + api miss or error"
+
+# Named read-only DB queries (no arbitrary SQL). Prefer Core internal reads.
+# sql_template only runs when EXTRACT_DB_DSN is set AND statement starts with SELECT.
+db_readonly:
+  max_rows: 100
+  queries:
+    order_by_id:
+      kind: api
+      path: "/api/v1/internal/orders/{id}"
+      params_from: [id]
+    product_by_sku:
+      kind: api
+      path: "/api/v1/internal/catalog/stock/{sku}"
+      params_from: [sku]
+    contact_lookup:
+      kind: api
+      path: "/api/v1/internal/crm/contacts/lookup"
+      query: { q: "{q}" }
+      params_from: [q]
+    # Example pure-SQL allowlist entry (disabled unless DSN + explicit enable)
+    # plan_list_sql:
+    #   kind: sql_template
+    #   sql: "SELECT code, name, is_active FROM service_plans WHERE is_active = true LIMIT {limit}"
+    #   params_from: [limit]
+    #   enabled: false
+
+api_fetch:
+  # Reuses QUERY_PATH_ALLOWLIST env or path_allowlist below
+  default_method: GET
+  path_allowlist:
+    - /api/v1/internal/
+    - /portal/api/
+  resources:
+    orders: /api/v1/internal/orders
+    products: /api/v1/internal/catalog/products
+    customers: /api/v1/internal/crm/contacts
+    leads: /api/v1/internal/crm/leads
+    pages: /api/v1/internal/pages
+    connections: /api/v1/internal/integrations/connections
+
+mcp:
+  # Fallback only — call after db_readonly and api_fetch fail
+  default_tool: null
+  require_confirm: false
+

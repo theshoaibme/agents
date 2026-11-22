@@ -1,0 +1,1 @@
+Thank you for contacting {{business_name}}. We have received your request and our customer service representative will attend to you shortly. You may also reach us directly at {{support_phone}} or {{support_email}}.

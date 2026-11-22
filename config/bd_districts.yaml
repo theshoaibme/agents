@@ -1,0 +1,469 @@
+# Bangladesh 64 districts — single source for Python + Rust address parsers
+version: 1
+phone_regex: "(?:\\+?88)?01[3-9]\\d{8}"
+default_unknown_district: null
+fees:
+  inside_dhaka_bdt: 60
+  outside_dhaka_bdt: 120
+districts:
+  - name: "Dhaka"
+    bn: "ঢাকা"
+    inside_dhaka: true
+    delivery_fee_bdt: 60
+    aliases:
+      - "dhaka"
+      - "ঢাকা"
+  - name: "Faridpur"
+    bn: "ফরিদপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "faridpur"
+      - "ফরিদপুর"
+  - name: "Gazipur"
+    bn: "গাজীপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "gazipur"
+      - "গাজীপুর"
+  - name: "Gopalganj"
+    bn: "গোপালগঞ্জ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "gopalganj"
+      - "গোপালগঞ্জ"
+  - name: "Kishoreganj"
+    bn: "কিশোরগঞ্জ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "kishoreganj"
+      - "কিশোরগঞ্জ"
+  - name: "Madaripur"
+    bn: "মাদারীপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "madaripur"
+      - "মাদারীপুর"
+  - name: "Manikganj"
+    bn: "মানিকগঞ্জ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "manikganj"
+      - "মানিকগঞ্জ"
+  - name: "Munshiganj"
+    bn: "মুন্সিগঞ্জ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "munshiganj"
+      - "মুন্সিগঞ্জ"
+  - name: "Narayanganj"
+    bn: "নারায়ণগঞ্জ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "narayanganj"
+      - "নারায়ণগঞ্জ"
+      - "নারায়নগঞ্জ"
+  - name: "Narsingdi"
+    bn: "নরসিংদী"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "narsingdi"
+      - "নরসিংদী"
+  - name: "Rajbari"
+    bn: "রাজবাড়ী"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "rajbari"
+      - "রাজবাড়ী"
+  - name: "Shariatpur"
+    bn: "শরীয়তপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "shariatpur"
+      - "শরীয়তপুর"
+  - name: "Tangail"
+    bn: "টাঙ্গাইল"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "tangail"
+      - "টাঙ্গাইল"
+  - name: "Bandarban"
+    bn: "বান্দরবান"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "bandarban"
+      - "বান্দরবান"
+  - name: "Brahmanbaria"
+    bn: "ব্রাহ্মণবাড়িয়া"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "brahmanbaria"
+      - "ব্রাহ্মণবাড়িয়া"
+  - name: "Chandpur"
+    bn: "চাঁদপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "chandpur"
+      - "চাঁদপুর"
+  - name: "Chattogram"
+    bn: "চট্টগ্রাম"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "chattogram"
+      - "chittagong"
+      - "ctg"
+      - "চট্টগ্রাম"
+  - name: "Cumilla"
+    bn: "কুমিল্লা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "cumilla"
+      - "comilla"
+      - "কুমিল্লা"
+  - name: "Cox's Bazar"
+    bn: "কক্সবাজার"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "cox's bazar"
+      - "coxs bazar"
+      - "coxsbazar"
+      - "কক্সবাজার"
+  - name: "Feni"
+    bn: "ফেনী"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "feni"
+      - "ফেনী"
+  - name: "Khagrachhari"
+    bn: "খাগড়াছড়ি"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "khagrachhari"
+      - "khagrachari"
+      - "খাগড়াছড়ি"
+  - name: "Lakshmipur"
+    bn: "লক্ষ্মীপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "lakshmipur"
+      - "লক্ষ্মীপুর"
+  - name: "Noakhali"
+    bn: "নোয়াখালী"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "noakhali"
+      - "নোয়াখালী"
+  - name: "Rangamati"
+    bn: "রাঙ্গামাটি"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "rangamati"
+      - "রাঙ্গামাটি"
+  - name: "Bogura"
+    bn: "বগুড়া"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "bogura"
+      - "bogra"
+      - "বগুড়া"
+  - name: "Chapainawabganj"
+    bn: "চাঁপাইনবাবগঞ্জ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "chapainawabganj"
+      - "nawabganj"
+      - "চাঁপাইনবাবগঞ্জ"
+  - name: "Joypurhat"
+    bn: "জয়পুরহাট"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "joypurhat"
+      - "জয়পুরহাট"
+  - name: "Naogaon"
+    bn: "নওগাঁ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "naogaon"
+      - "নওগাঁ"
+  - name: "Natore"
+    bn: "নাটোর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "natore"
+      - "নাটোর"
+  - name: "Pabna"
+    bn: "পাবনা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "pabna"
+      - "পাবনা"
+  - name: "Rajshahi"
+    bn: "রাজশাহী"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "rajshahi"
+      - "রাজশাহী"
+  - name: "Sirajganj"
+    bn: "সিরাজগঞ্জ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "sirajganj"
+      - "সিরাজগঞ্জ"
+  - name: "Bagerhat"
+    bn: "বাগেরহাট"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "bagerhat"
+      - "বাগেরহাট"
+  - name: "Chuadanga"
+    bn: "চুয়াডাঙ্গা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "chuadanga"
+      - "চুয়াডাঙ্গা"
+  - name: "Jashore"
+    bn: "যশোর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "jashore"
+      - "jessore"
+      - "যশোর"
+  - name: "Jhenaidah"
+    bn: "ঝিনাইদহ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "jhenaidah"
+      - "ঝিনাইদহ"
+  - name: "Khulna"
+    bn: "খুলনা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "khulna"
+      - "খুলনা"
+  - name: "Kushtia"
+    bn: "কুষ্টিয়া"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "kushtia"
+      - "কুষ্টিয়া"
+  - name: "Magura"
+    bn: "মাগুরা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "magura"
+      - "মাগুরা"
+  - name: "Meherpur"
+    bn: "মেহেরপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "meherpur"
+      - "মেহেরপুর"
+  - name: "Narail"
+    bn: "নড়াইল"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "narail"
+      - "নড়াইল"
+  - name: "Satkhira"
+    bn: "সাতক্ষীরা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "satkhira"
+      - "সাতক্ষীরা"
+  - name: "Barguna"
+    bn: "বরগুনা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "barguna"
+      - "বরগুনা"
+  - name: "Barishal"
+    bn: "বরিশাল"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "barishal"
+      - "barisal"
+      - "বরিশাল"
+  - name: "Bhola"
+    bn: "ভোলা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "bhola"
+      - "ভোলা"
+  - name: "Jhalokati"
+    bn: "ঝালকাঠি"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "jhalokati"
+      - "jhalakathi"
+      - "ঝালকাঠি"
+  - name: "Patuakhali"
+    bn: "পটুয়াখালী"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "patuakhali"
+      - "পটুয়াখালী"
+  - name: "Pirojpur"
+    bn: "পিরোজপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "pirojpur"
+      - "পিরোজপুর"
+  - name: "Habiganj"
+    bn: "হবিগঞ্জ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "habiganj"
+      - "হবিগঞ্জ"
+  - name: "Moulvibazar"
+    bn: "মৌলভীবাজার"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "moulvibazar"
+      - "maulvibazar"
+      - "মৌলভীবাজার"
+  - name: "Sunamganj"
+    bn: "সুনামগঞ্জ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "sunamganj"
+      - "সুনামগঞ্জ"
+  - name: "Sylhet"
+    bn: "সিলেট"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "sylhet"
+      - "সিলেট"
+  - name: "Dinajpur"
+    bn: "দিনাজপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "dinajpur"
+      - "দিনাজপুর"
+  - name: "Gaibandha"
+    bn: "গাইবান্ধা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "gaibandha"
+      - "গাইবান্ধা"
+  - name: "Kurigram"
+    bn: "কুড়িগ্রাম"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "kurigram"
+      - "কুড়িগ্রাম"
+  - name: "Lalmonirhat"
+    bn: "লালমনিরহাট"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "lalmonirhat"
+      - "লালমনিরহাট"
+  - name: "Nilphamari"
+    bn: "নীলফামারী"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "nilphamari"
+      - "নীলফামারী"
+  - name: "Panchagarh"
+    bn: "পঞ্চগড়"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "panchagarh"
+      - "পঞ্চগড়"
+  - name: "Rangpur"
+    bn: "রংপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "rangpur"
+      - "রংপুর"
+  - name: "Thakurgaon"
+    bn: "ঠাকুরগাঁও"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "thakurgaon"
+      - "ঠাকুরগাঁও"
+  - name: "Jamalpur"
+    bn: "জামালপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "jamalpur"
+      - "জামালপুর"
+  - name: "Mymensingh"
+    bn: "ময়মনসিংহ"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "mymensingh"
+      - "ময়মনসিংহ"
+  - name: "Netrokona"
+    bn: "নেত্রকোণা"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "netrokona"
+      - "নেত্রকোণা"
+  - name: "Sherpur"
+    bn: "শেরপুর"
+    inside_dhaka: false
+    delivery_fee_bdt: 120
+    aliases:
+      - "sherpur"
+      - "শেরপুর"

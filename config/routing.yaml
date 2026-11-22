@@ -1,0 +1,15 @@
+# Route-hint policy (phrases live in prompts/routing-keywords.md)
+version: 1
+default_route: commerce
+tie_margin: 1.0
+# Near-ties prefer earlier entries
+priority_order: [support, wma, commerce]
+keywords_file: prompts/routing-keywords.md
+
+# Optional: call fast-path FREE model when local confidence low
+# (off by default for bench determinism; never uses deep/main model)
+llm_refine:
+  enabled: false
+  conf_threshold: 2.5
+  model_ref: fast_free
+  prompt_key: route_hint

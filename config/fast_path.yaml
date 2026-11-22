@@ -1,0 +1,69 @@
+# Fast-response path — dedicated FREE/LIGHTWEIGHT model (never the deep/main model)
+enabled: true
+
+# Model refs resolve via config/models.yaml + env — must differ from deep refs
+fast_model_ref: "fast_free"
+deep_model_ref: "default_standard"
+reasoning_model_ref: "default_reasoning"
+
+token_budget:
+  fast_max_tokens: 256
+  deep_max_tokens: 2048
+  reasoning_max_tokens: 3072
+
+temperature:
+  fast: 0.1
+  deep: 0.3
+
+# Heuristic triggers for FAST path (low token, no deep planning)
+fast_triggers:
+  max_user_chars: 160
+  max_words: 28
+  keyword_any:
+    - "hi"
+    - "hello"
+    - "assalamu"
+    - "salam"
+    - "thanks"
+    - "dhonnobad"
+    - "ok"
+    - "thik"
+    - "price koto"
+    - "dam koto"
+    - "hours"
+    - "open"
+    - "location"
+    - "address"
+  deny_keyword_any:
+    - "refund"
+    - "lawsuit"
+    - "hack"
+    - "analyze stock"
+    - "reorder"
+    - "campaign"
+    - "compare"
+    - "why did"
+
+# Tools allowed on fast path only (empty = no tools; keep tiny)
+fast_allowed_tools:
+  - search_catalog
+  - check_availability
+  - list_agents
+  - extract_data
+
+# Force DEEP if these packs/tools would be needed
+force_deep_if_tools:
+  - scrape_url
+  - browser_navigate
+  - sandbox_exec
+  - make_voice_call
+  - call_sim_start
+  - call_sim_utter
+  - call_sim_hangup
+  - prefetch_call_context
+  - mcp_call_tool
+  - pages_update
+  - connections_sync
+  - generate_payment_link
+
+prompt_key: "fast_reply"

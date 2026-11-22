@@ -1,0 +1,251 @@
+# Core tool catalog — source of truth for names, schemas, LLM descriptions (Python + Rust).
+# Implementations: module/function (Python). Rust symbols must match the tool key name.
+version: 1
+tools:
+  lookup_product_stock:
+    module: tools.core.stock
+    function: lookup_product_stock
+    category: catalog
+    destructive: false
+    description: "Check real-time product stock, pricing, and availability."
+    parameters:
+      type: object
+      properties:
+        sku: { type: string, description: "Product SKU code" }
+        tenant_id: { type: string, description: "Tenant organization ID" }
+      required: [sku, tenant_id]
+
+  search_catalog:
+    module: tools.ext.catalog
+    function: search_catalog
+    category: catalog
+    destructive: false
+    description: "Search product catalog by query, category, or max price."
+    parameters:
+      type: object
+      properties:
+        query: { type: string }
+        category: { type: string }
+        max_price: { type: number }
+      required: [query]
+
+  get_order_status:
+    module: tools.ext.orders
+    function: get_order_status
+    category: support
+    destructive: false
+    description: "Get order status by order id."
+    parameters:
+      type: object
+      properties:
+        order_id: { type: string }
+      required: [order_id]
+
+  parse_bangladesh_address:
+    module: tools.core.address
+    function: parse_bangladesh_address
+    category: logistics
+    destructive: false
+    description: "Parse unstructured or Banglish delivery address into courier schema."
+    parameters:
+      type: object
+      properties:
+        raw_address: { type: string, description: "Unstructured address string" }
+      required: [raw_address]
+
+  get_customer_crm:
+    module: tools.ext.crm_ext
+    function: get_customer_crm
+    category: crm
+    destructive: false
+    description: "Lookup customer CRM profile by phone or email."
+    parameters:
+      type: object
+      properties:
+        phone_or_email: { type: string }
+      required: [phone_or_email]
+
+  calculate_courier_charge:
+    module: tools.ext.logistics
+    function: calculate_courier_charge
+    category: logistics
+    destructive: false
+    description: "Estimate courier charge by district and weight."
+    parameters:
+      type: object
+      properties:
+        district: { type: string }
+        weight_kg: { type: number }
+      required: [district]
+
+  track_consignment:
+    module: tools.core.courier
+    function: track_consignment
+    category: logistics
+    destructive: false
+    description: "Track consignment status across Steadfast, Pathao, or RedX."
+    parameters:
+      type: object
+      properties:
+        tracking_code: { type: string }
+        courier: { type: string, description: "Courier name, e.g. steadfast" }
+      required: [tracking_code]
+
+  verify_mfs_payment:
+    module: tools.core.mfs
+    function: verify_mfs_payment
+    category: finance
+    destructive: false
+    description: "Verify bKash/Nagad/Rocket payment (stub by default; sandbox via MFS_MODE)."
+    parameters:
+      type: object
+      properties:
+        trx_id: { type: string }
+        expected_amount: { type: number }
+        provider: { type: string, description: "bkash | nagad | rocket" }
+      required: [trx_id]
+
+  verify_mfs_trxid:
+    module: tools.core.mfs
+    function: verify_mfs_trxid
+    category: finance
+    destructive: false
+    description: "Deprecated alias for verify_mfs_payment."
+    parameters:
+      type: object
+      properties:
+        trx_id: { type: string }
+        expected_amount: { type: number }
+        provider: { type: string }
+      required: [trx_id]
+
+  calculate_reorder_level:
+    module: tools.core.inventory
+    function: calculate_reorder_level
+    category: operations
+    destructive: false
+    description: "Calculate stock reorder points and recommended PO volume."
+    parameters:
+      type: object
+      properties:
+        current_stock: { type: integer }
+        daily_burn_rate: { type: number }
+        lead_time_days: { type: integer }
+      required: [current_stock, daily_burn_rate]
+
+  escalate_to_human:
+    module: tools.core.escalate
+    function: escalate_to_human
+    category: escalate
+    destructive: false
+    description: "Escalate conversation or high-risk task to human operator."
+    parameters:
+      type: object
+      properties:
+        reason: { type: string }
+        conversation_id: { type: string }
+        urgency: { type: string, enum: [low, normal, urgent] }
+      required: [reason, conversation_id]
+
+  # --- SaaS subscription / billing (was missing) ---
+  list_plans:
+    module: tools.ext.billing
+    function: list_plans
+    category: billing
+    destructive: false
+    description: "List active SaaS service plans and prices."
+    parameters:
+      type: object
+      properties: {}
+
+  get_subscription:
+    module: tools.ext.billing
+    function: get_subscription
+    category: billing
+    destructive: false
+    description: "Get client subscription, plan, and billing overview."
+    parameters:
+      type: object
+      properties:
+        client_id: { type: string }
+      required: [client_id]
+
+  subscribe_plan:
+    module: tools.ext.billing
+    function: subscribe_plan
+    category: billing
+    destructive: true
+    requires_confirm: true
+    description: "Subscribe or change a client SaaS plan (confirm required)."
+    parameters:
+      type: object
+      properties:
+        client_id: { type: string }
+        plan_code: { type: string }
+        billing_cycle: { type: string, enum: [monthly, annual] }
+        confirmed: { type: boolean }
+      required: [client_id, plan_code]
+
+  generate_invoice:
+    module: tools.ext.billing
+    function: generate_invoice
+    category: billing
+    destructive: true
+    requires_confirm: true
+    permission: clients.billing.update
+    description: "Generate a billing invoice for a client subscription."
+    parameters:
+      type: object
+      properties:
+        client_id: { type: string }
+        confirmed: { type: boolean }
+      required: [client_id]
+
+  get_credits_balance:
+    module: tools.ext.billing
+    function: get_credits_balance
+    category: billing
+    destructive: false
+    description: "Get AI credit wallet balance for a client."
+    parameters:
+      type: object
+      properties:
+        client_id: { type: string }
+      required: [client_id]
+
+  check_entitlement:
+    module: tools.ext.billing
+    function: check_entitlement
+    category: billing
+    destructive: false
+    description: "Check whether a client entitlement/feature flag is allowed."
+    parameters:
+      type: object
+      properties:
+        client_id: { type: string }
+        feature_key: { type: string }
+      required: [client_id, feature_key]
+
+  # --- Finals / platform catalog (was missing) ---
+  list_system_services:
+    module: tools.ext.finals
+    function: list_system_services
+    category: finals
+    destructive: false
+    permission: agents.view
+    description: "List platform service catalog with enabled/active style metadata."
+    parameters:
+      type: object
+      properties: {}
+
+  get_finals_overview:
+    module: tools.ext.finals
+    function: get_finals_overview
+    category: finals
+    destructive: false
+    permission: agents.view
+    description: "Aggregate Finals/Finance/sponsors/service totals for admin overview."
+    parameters:
+      type: object
+      properties:
+        tenant_id: { type: string }

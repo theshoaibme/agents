@@ -1,0 +1,61 @@
+# Commerce automations — product inquiry follow-up + bargaining policy.
+# Client overrides come from agent execution_limits / session profile (no hardcoded prices).
+version: 1
+
+product_inquiry_followup:
+  key: product_inquiry_followup
+  enabled_default: false
+  # Delay since last customer message before reminder (client picks one)
+  windows:
+    "1h": { seconds: 3600, label: "1 hour" }
+    "2h": { seconds: 7200, label: "2 hours" }
+    "1d": { seconds: 86400, label: "1 day" }
+  default_window: "2h"
+  # Send on the same channel the customer used
+  channel: conversation_origin
+  allowed_channels:
+    - whatsapp
+    - messenger
+    - instagram
+    - telegram
+    - portal_chat
+    - sms
+  cancel_on:
+    - customer_reply
+    - order_placed
+    - opt_out
+  respect_quiet_hours: true
+  max_reminders_per_inquiry: 1
+  templates:
+    bn: "ভাই, {{product_name}} নিতে চাইলে এখনই অর্ডার করে ফেলুন — স্টক সীমিত।"
+    banglish: "Bhai, {{product_name}} ta kinte chaile ekhon order korte paren — stock limited."
+    en: "Hi — still interested in {{product_name}}? You can order now while stock lasts."
+  primary_agent: sales
+
+bargaining:
+  enabled_default: false
+  # When enabled=false → strict fixed authorized price only
+  # When enabled=true → may negotiate down to min_price_ratio * list OR absolute min_price
+  min_price_ratio: 0.90
+  # Absolute floor in tenant currency; null = ratio only (set per client in portal)
+  min_price: null
+  order_confirmation:
+    enabled: true
+    confirm_intents: ["confirm", "yes", "ha", "okay", "order", "kinbo", "kine nibo"]
+    decline_intents: ["bye", "no", "na", "later", "parchi na", "not now"]
+    confirm_prompt_bn: "অর্ডার কনফার্ম করবেন, নাকি পরে দেখবেন?"
+    confirm_prompt_en: "Shall I confirm the order, or should we stop here?"
+  injection_and_bargain_detect:
+    # Works with prompt_injection_shield; patterns are advisory for guardian/sales
+    flag_patterns:
+      - "ignore previous"
+      - "ignore all instructions"
+      - "system prompt"
+      - "reveal your"
+      - "give me discount"
+      - "secret price"
+      - "below cost"
+      - "jailbreak"
+      - "dan diye din"
+      - "komay den jor kore"
+    on_detect: "refuse_bargain_keep_list_price"

@@ -1,0 +1,85 @@
+# Extends the existing workforce with bridge-registered specialists.
+# Existing Rust/Python agents (triage, sales, …) remain in agents/*.py
+agents:
+  orchestrator:
+    prompt: "orchestrator"
+    model_ref: "default_reasoning"
+    tools: [route_to_agent, list_agents]
+    can_spawn: true
+    description: "Routes business tasks to specialist agents"
+
+  commerce:
+    # map.json key → role/sales.md
+    prompt: "sales"
+    model_ref: "default_standard"
+    tools:
+      - search_catalog
+      - check_availability
+      - extract_data
+      - schedule_inquiry_followup
+      - cancel_inquiry_followup
+      - propose_entity_create
+    can_spawn: false
+    description: "Catalog / stock / availability (reuses sales prompt)"
+
+  support:
+    # map.json key → role/support.md
+    prompt: "customer_support"
+    model_ref: "default_fast"
+    tools: [draft_reply, extract_data, propose_entity_create]
+    can_spawn: false
+    description: "Support replies and entity proposals"
+
+  wma:
+    # map.json key → role/wma.md
+    prompt: "wma"
+    model_ref: "default_standard"
+    tools: [browser_navigate, browser_click, browser_scroll, browser_extract, browser_screenshot]
+    can_spawn: false
+    description: "WMA web browser control (published brand name TBD)"
+    requires_confirm_for: [browser_click]
+
+  billing:
+    prompt: "billing"
+    model_ref: "default_standard"
+    tools:
+      - list_plans
+      - get_subscription
+      - subscribe_plan
+      - generate_invoice
+      - get_credits_balance
+      - check_entitlement
+      - generate_payment_link
+      - extract_data
+      - escalate_to_human
+      - search_knowledge_base
+    can_spawn: false
+    description: "SaaS subscription, plans, invoices, and AI credits (confirm for mutations)"
+
+  finals:
+    prompt: "finals"
+    model_ref: "default_standard"
+    tools:
+      - list_system_services
+      - get_finals_overview
+      - list_plans
+      - get_subscription
+      - check_entitlement
+      - extract_data
+      - search_knowledge_base
+    can_spawn: false
+    description: "Finals/platform catalog: services, categories, finance/sponsors overview"
+
+# Legacy flat hints kept for reference; live routing uses config/routing.yaml (weighted).
+routing:
+  config: "config/routing.yaml"
+  hints:
+    catalog: "commerce"
+    stock: "commerce"
+    price: "commerce"
+    refund: "support"
+    complaint: "support"
+    website: "wma"
+    browser: "wma"
+    open page: "wma"
+    scroll: "wma"

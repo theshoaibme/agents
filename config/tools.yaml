@@ -1,0 +1,50 @@
+tools:
+  route_to_agent:
+    module: "bridge.tools.routing"
+    function: "route_to_agent"
+    destructive: false
+  list_agents:
+    module: "bridge.tools.routing"
+    function: "list_agents"
+    destructive: false
+    permission: agents.view
+  search_catalog:
+    module: "bridge.tools.commerce"
+    function: "search_catalog"
+    destructive: false
+    data_file: "config/sample_data/catalog.yaml"
+  check_availability:
+    module: "bridge.tools.commerce"
+    function: "check_availability"
+    destructive: false
+    data_file: "config/sample_data/catalog.yaml"
+  propose_entity_create:
+    module: "bridge.tools.entities"
+    function: "propose_entity_create"
+    destructive: true
+    requires_confirm: true
+  draft_reply:
+    module: "bridge.tools.support"
+    function: "draft_reply"
+    destructive: false
+  browser_navigate:
+    module: "bridge.tools.browser_tools"
+    function: "browser_navigate"
+    destructive: false
+  browser_click:
+    module: "bridge.tools.browser_tools"
+    function: "browser_click"
+    destructive: true
+    requires_confirm: true
+  browser_scroll:
+    module: "bridge.tools.browser_tools"
+    function: "browser_scroll"
+    destructive: false
+  browser_extract:
+    module: "bridge.tools.browser_tools"
+    function: "browser_extract"
+    destructive: false
+  browser_screenshot:
+    module: "bridge.tools.browser_tools"
+    function: "browser_screenshot"
+    destructive: false

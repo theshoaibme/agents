@@ -1,0 +1,21 @@
+products:
+  - sku: "CAKE-CHOC-01"
+    name: "Chocolate Fudge Cake"
+    price_bdt: 800
+    stock: 12
+    tags: ["cake", "chocolate"]
+  - sku: "CAKE-VAN-01"
+    name: "Vanilla Cream Cake"
+    price_bdt: 750
+    stock: 0
+    tags: ["cake", "vanilla"]
+  - sku: "JKT-BLK-L"
+    name: "Black Leather Jacket L"
+    price_bdt: 2450
+    stock: 3
+    tags: ["jacket", "leather"]
+  - sku: "JKT-BLK-M"
+    name: "Black Leather Jacket M"
+    price_bdt: 2450
+    stock: 5
+    tags: ["jacket", "leather"]

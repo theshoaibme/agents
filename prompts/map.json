@@ -1,0 +1,125 @@
+{
+  "_doc": "Logical prompt keys → relative path under prompts/. used_by lists code entry points.",
+  "keys": {
+    "triage": {
+      "path": "role/triage.md",
+      "used_by": ["agents/triage_agent.py", "src/agent/orch.rs (agent_type=triage)"]
+    },
+    "sales": {
+      "path": "role/sales.md",
+      "used_by": ["agents/sales_agent.py", "src/agent/orch.rs (agent_type=sales)", "config/agents.yaml commerce"]
+    },
+    "order_address": {
+      "path": "role/order.md",
+      "used_by": ["agents/order_agent.py", "src/agent/orch.rs (agent_type=order_address)"]
+    },
+    "logistics": {
+      "path": "role/ship.md",
+      "used_by": ["agents/logistics_agent.py", "src/agent/orch.rs (agent_type=logistics)"]
+    },
+    "payment": {
+      "path": "role/pay.md",
+      "used_by": ["agents/payment_agent.py", "src/agent/orch.rs (agent_type=payment)"]
+    },
+    "inventory": {
+      "path": "role/stock.md",
+      "used_by": ["agents/inventory_agent.py", "src/agent/orch.rs (agent_type=inventory)"]
+    },
+    "executive": {
+      "path": "role/exec.md",
+      "used_by": ["agents/executive_agent.py", "src/agent/orch.rs (agent_type=executive)"]
+    },
+    "guardian": {
+      "path": "role/guard.md",
+      "used_by": ["agents/guardian_agent.py", "src/agent/orch.rs (agent_type=guardian)"]
+    },
+    "customer_support": {
+      "path": "role/support.md",
+      "used_by": ["config/agents.yaml support", "bridge jam support agent"]
+    },
+    "orchestrator": {
+      "path": "role/orch.md",
+      "used_by": ["agents/orchestrator.py", "src/agent/orch.rs (agent_type=orchestrator)"]
+    },
+    "wma": {
+      "path": "role/wma.md",
+      "used_by": ["config/agents.yaml wma", "bridge WMA tools"]
+    },
+    "billing": {
+      "path": "role/billing.md",
+      "used_by": ["config/agents.yaml billing", "tools/ext/billing.py"]
+    },
+    "finals": {
+      "path": "role/finals.md",
+      "used_by": ["config/agents.yaml finals", "tools/ext/finals.py"]
+    },
+    "router": {
+      "path": "route/main.md",
+      "used_by": ["agents/orchestrator.py::route_task", "src/agent/orch.rs::route_task"]
+    },
+    "tool_instruction": {
+      "path": "tool/instr.md",
+      "used_by": ["core/base_agent.py", "src/prom/mgr.rs::render_tool_instruction"]
+    },
+    "tool_turn_assistant": {
+      "path": "tool/asst.md",
+      "used_by": ["core/base_agent.py", "src/prom/mgr.rs::render_tool_turn_assistant"]
+    },
+    "tool_turn_user": {
+      "path": "tool/user.md",
+      "used_by": ["core/base_agent.py", "src/prom/mgr.rs::render_tool_turn_user"]
+    },
+    "synthesis": {
+      "path": "sys/synth.md",
+      "used_by": ["core/base_agent.py", "src/prom/mgr.rs::render_synthesis"]
+    },
+    "fallback": {
+      "path": "sys/fallback.md",
+      "used_by": ["core/prompt_loader.py", "src/prom/mgr.rs (missing-key fallback)"]
+    },
+    "error_recovery": {
+      "path": "sys/error.md",
+      "used_by": ["core/base_agent.py", "src/prom/mgr.rs::render_error_recovery"]
+    },
+    "guardrail_blocked": {
+      "path": "sys/block.md",
+      "used_by": ["core/base_agent.py", "src/prom/mgr.rs::render_guardrail_blocked"]
+    },
+    "authorized_price_note": {
+      "path": "sys/price.md",
+      "used_by": ["core/base_agent.py", "src/prom/mgr.rs::render_price_note"]
+    },
+    "bargain": {
+      "path": "sys/bargain.md",
+      "used_by": ["runtime/commerce_policy.py", "agents/sales_agent.py", "config/commerce_automations.yaml"]
+    },
+    "extract_order": {
+      "path": "sys/extract.md",
+      "used_by": ["tools/extract/pipeline.py", "config/extract_pipeline.yaml"]
+    },
+    "default_context": {
+      "path": "ctx/default.json",
+      "used_by": ["core/prompt_loader.py::_load_default_context", "src/prom/ctx.rs"]
+    },
+    "lang_mix": {
+      "path": "lang/mix.md",
+      "used_by": ["lang/detect.py (optional LLM refine)", "lang/DESIGN.md"]
+    },
+    "call": {
+      "path": "role/call.md",
+      "used_by": ["src/call/sim.rs", "src/call/pers.rs", "tools/ext/voice.py"]
+    },
+    "fast_reply": {
+      "path": "sys/fast.md",
+      "used_by": ["runtime/path_router.py", "config/fast_path.yaml prompt_key"]
+    },
+    "route_hint": {
+      "path": "sys/route.md",
+      "used_by": ["runtime/route_hint.py::_llm_refine", "config/routing.yaml llm_refine"]
+    },
+    "routing_keywords": {
+      "path": "routing-keywords.md",
+      "used_by": ["runtime/route_hint.py::_parse_keywords_md", "config/routing.yaml keywords_file"]
+    }
+  }
+}

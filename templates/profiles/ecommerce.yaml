@@ -1,0 +1,21 @@
+profile_id: ecommerce
+display_name: "Friendly e-commerce"
+response_style: friendly
+reply_delay_seconds: 1
+reply_profile: page
+voice:
+  accent: banglish
+  speed: 1.05
+  language_policy: match_user
+  transcription: true
+model_ref: default_standard
+default_response: "Ji, dekhe bolchi — stock ar delivery details ektu check kortesi."
+custom_response: ""
+enabled_packs: [commerce, support, wma]
+terminal:
+  enabled: false
+  allowlist: []
+wma:
+  enabled: true
+  allowed_domains: []
+entity_create_allowlist: [lead, order_draft, product]

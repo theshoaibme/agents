@@ -1,0 +1,21 @@
+profile_id: default
+display_name: "System default"
+response_style: professional
+reply_delay_seconds: 2
+reply_profile: system
+voice:
+  accent: bn-BD
+  speed: 1.0
+  language_policy: match_user
+  transcription: true
+model_ref: default_standard
+default_response: "Thanks for your message — we will get back to you shortly."
+custom_response: ""
+enabled_packs: [commerce, support]
+terminal:
+  enabled: false
+  allowlist: []
+wma:
+  enabled: false
+  allowed_domains: []
+entity_create_allowlist: [lead, ticket]

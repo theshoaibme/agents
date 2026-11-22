@@ -1,0 +1,1 @@
+Your message could not be processed because it contains prohibited instructions or adversarial patterns that violate our security guardrails. If you have a legitimate inquiry about products, orders, or services, please rephrase your request.

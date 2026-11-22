@@ -1,0 +1,14 @@
+# Full custom overlay — deep-merged on top of a base profile (e.g. ecommerce)
+# Usage: load_profile("ecommerce", overlay="example_custom")
+profile_id: bakery_mirpur_custom
+display_name: "Mirpur bakery override"
+reply_delay_seconds: 0
+voice:
+  speed: 1.0
+  accent: bn-BD
+custom_response: "আমাদের কেকগুলো একদম ফ্রেশ — চাইলে ছবি পাঠাচ্ছি।"
+default_response: "অর্ডারের জন্য ধন্যবাদ — শীঘ্রই কনফার্ম করব।"
+enabled_packs: [commerce, support, wma, image]
+wma:
+  allowed_domains: ["facebook.com", "instagram.com"]
+entity_create_allowlist: [lead, order_draft, product]

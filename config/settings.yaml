@@ -1,0 +1,45 @@
+app:
+  name: "bms-agent-bridge-jam"
+  default_agent: "orchestrator"
+  confirm_destructive_actions: true
+
+paths:
+  prompts_root: "prompts"
+  agents_config: "config/agents.yaml"
+  tools_config: "config/tools.yaml"
+  tools_core_config: "config/tools_core.yaml"
+  tools_ext_config: "config/tools_ext.yaml"
+  models_config: "config/models.yaml"
+  sandbox_config: "config/sandbox.yaml"
+
+session:
+  checkpointer: "memory"
+  sqlite_path: "data/checkpoints.sqlite"
+  thread_id_prefix: "bridge"
+
+memory:
+  provider: "langgraph"  # langgraph | mem0 — centralized in bridge/memory/store.py
+  max_turns: 40
+  max_notes: 50
+  summarize_after_turns: 24
+  mem0:
+    enabled: false
+
+voice:
+  enabled: false
+  transport: "livekit"
+  default_language: "en"
+  default_voice_speed: 1.0
+  transcription_enabled: true
+  # CallSim local adapters (text default — set CALL_SIM_VOICE=1 for STT/TTS)
+  call_sim_voice: false
+  call_sim_stt: "none"   # none | whisper
+  call_sim_tts: "none"   # none | say | piper
+
+browser:
+  headless: true
+  default_timeout_ms: 15000
+  allowed_domains: []
+
+sandbox:
+  provider: "local"  # local | docker | gvisor | firecracker

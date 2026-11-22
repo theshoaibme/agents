@@ -1,0 +1,33 @@
+id: cod_confirm
+name: COD Order Confirmation
+direction: outbound
+accent: bn-BD
+tone: friendly
+persona_mode: friendly
+goal: Confirm COD order and delivery address; keep it short.
+allowed_intents:
+  - confirm
+  - cancel
+  - reschedule
+  - faq_when
+  - faq_fee
+  - escalate
+forbidden_topics:
+  - otp
+  - bank_password
+  - political
+opening_bn: "Assalamu Alaikum, {{merchant_name}} theke bolchhilam. {{customer_name}} bolchen ki?"
+opening_en: "Hello, calling from {{merchant_name}}. Is this {{customer_name}}?"
+scripts:
+  confirm_bn: "Onek dhonnobad! Order {{order_id}} confirm kore dilam. Total {{amount}} {{currency}}, address {{address}}."
+  confirm_en: "Thanks — order {{order_id}} confirmed. Total {{amount}} {{currency}} to {{address}}."
+  cancel_bn: "Thik ache, order {{order_id}} cancel kore dilam."
+  cancel_en: "Okay, I've cancelled order {{order_id}}."
+  reschedule_bn: "Accha, delivery ta reschedule kore rakhchi. Amra abar contact korbo."
+  reschedule_en: "Sure, we'll reschedule delivery and call you back."
+  faq_when_bn: "Dhaka r moddhe usually 24–48 hours. Confirm kore pathiye dibo?"
+  faq_when_en: "Inside Dhaka usually 24–48 hours. Shall I confirm and dispatch?"
+  faq_fee_bn: "Delivery charge {{delivery_fee}} {{currency}}. Confirm kore dibo?"
+  faq_fee_en: "Delivery is {{delivery_fee}} {{currency}}. Shall I confirm?"
+  escalate_bn: "Ektu hold korun, ami senior ke diye dicchi."
+  escalate_en: "One moment — I'll connect you to a senior."

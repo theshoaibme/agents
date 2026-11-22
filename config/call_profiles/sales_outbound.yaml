@@ -1,0 +1,27 @@
+id: sales_outbound
+name: Sales Outbound
+direction: outbound
+accent: banglish
+tone: casual
+persona_mode: casual
+goal: Short warm outreach; never hard-sell; respect no.
+allowed_intents:
+  - confirm
+  - callback
+  - cancel
+  - escalate
+forbidden_topics:
+  - otp
+  - bank_password
+  - fake_discount
+opening_bn: "Hi, {{merchant_name}} theke. {{customer_name}}? Ektu time ache?"
+opening_en: "Hi from {{merchant_name}} — is this {{customer_name}}? Got a sec?"
+scripts:
+  confirm_bn: "Great! Details SMS e pathiye dicchi."
+  confirm_en: "Great — sending details by SMS."
+  cancel_bn: "Thik ache, disturb korchi na. Valo thakben."
+  cancel_en: "No problem — won't bother you. Take care."
+  callback_bn: "Okay, pore call korbo."
+  callback_en: "Okay, I'll call later."
+  escalate_bn: "Sales lead ke diye dicchi."
+  escalate_en: "Putting you through to sales."

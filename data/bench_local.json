@@ -1,0 +1,1059 @@
+{
+  "summary": {
+    "cases": 16,
+    "e2e_latency_ms": {
+      "avg": 10.256,
+      "min": 6.246,
+      "max": 19.783,
+      "sum": 164.091
+    },
+    "per_step_avg_ms": {
+      "lang_detect": 0.07,
+      "route_hint": 1.349,
+      "tool_catalog": 6.461,
+      "template_merge": 2.376
+    },
+    "accuracy": {
+      "language_detection": 0.938,
+      "route_hint": 0.688
+    },
+    "harness_wall_ms": 164.718,
+    "mode": "local"
+  },
+  "cases": [
+    {
+      "case_id": "docs_banglish_dress",
+      "total_latency_ms": 10.992,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.708,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.95,
+            "latency_ms": 0.693,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 5,
+            "english_hits": 1,
+            "tags": [
+              "script_latn",
+              "has_product_en"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.318,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 7.397,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 1.569,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "docs_banglish_order_track",
+      "total_latency_ms": 6.246,
+      "accuracy": {
+        "lang": true,
+        "route_hint": false
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.02,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.95,
+            "latency_ms": 0.011,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 8,
+            "english_hits": 2,
+            "tags": [
+              "script_latn",
+              "has_product_en"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 0.948,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 3.795,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 1.483,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "docs_banglish_shirt_stock",
+      "total_latency_ms": 7.656,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.016,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.87,
+            "latency_ms": 0.008,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 4,
+            "english_hits": 2,
+            "tags": [
+              "script_latn",
+              "has_product_en"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 0.936,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 4.271,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 2.433,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "docs_banglish_buy",
+      "total_latency_ms": 7.316,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.017,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.79,
+            "latency_ms": 0.008,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 3,
+            "english_hits": 0,
+            "tags": [
+              "script_latn"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 0.976,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 4.622,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 1.701,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "docs_banglish_price",
+      "total_latency_ms": 8.469,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.02,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.75,
+            "latency_ms": 0.009,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 2,
+            "english_hits": 0,
+            "tags": [
+              "script_latn"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.047,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 4.691,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 2.711,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "docs_banglish_delivery_fee",
+      "total_latency_ms": 19.783,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.043,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.79,
+            "latency_ms": 0.017,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 3,
+            "english_hits": 1,
+            "tags": [
+              "script_latn",
+              "has_product_en"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.576,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 12.568,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 5.596,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "docs_banglish_ctg",
+      "total_latency_ms": 18.197,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.031,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.75,
+            "latency_ms": 0.015,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 2,
+            "english_hits": 0,
+            "tags": [
+              "script_latn"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.644,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 14.186,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 2.336,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "docs_voice_cod_sample",
+      "total_latency_ms": 11.143,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.021,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.79,
+            "latency_ms": 0.01,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 3,
+            "english_hits": 0,
+            "tags": [
+              "script_latn"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.209,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 7.92,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 1.993,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "docs_bn_script_formal",
+      "total_latency_ms": 11.983,
+      "accuracy": {
+        "lang": true,
+        "route_hint": false
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.024,
+          "ok": true,
+          "detail": {
+            "lang": "bn",
+            "confidence": 0.99,
+            "latency_ms": 0.012,
+            "script_bn_ratio": 1.0,
+            "banglish_hits": 0,
+            "english_hits": 0,
+            "tags": [
+              "script_bn"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 0.94,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 7.422,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 3.597,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "docs_bn_script_lab",
+      "total_latency_ms": 9.397,
+      "accuracy": {
+        "lang": true,
+        "route_hint": false
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.045,
+          "ok": true,
+          "detail": {
+            "lang": "bn",
+            "confidence": 0.99,
+            "latency_ms": 0.024,
+            "script_bn_ratio": 1.0,
+            "banglish_hits": 0,
+            "english_hits": 0,
+            "tags": [
+              "script_bn"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 2.51,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 4.731,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 2.111,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "en_plain_pricing",
+      "total_latency_ms": 10.844,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.026,
+          "ok": true,
+          "detail": {
+            "lang": "en",
+            "confidence": 0.7,
+            "latency_ms": 0.015,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 0,
+            "english_hits": 2,
+            "tags": [
+              "script_latn",
+              "has_product_en"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.484,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 5.721,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 3.613,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "en_plain_refund",
+      "total_latency_ms": 10.7,
+      "accuracy": {
+        "lang": false,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.036,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.75,
+            "latency_ms": 0.023,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 1,
+            "english_hits": 2,
+            "tags": [
+              "script_latn",
+              "has_product_en"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.934,
+          "ok": true,
+          "detail": {
+            "hint": "support"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 6.888,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 1.842,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "mix_heavy_switch",
+      "total_latency_ms": 8.681,
+      "accuracy": {
+        "lang": true,
+        "route_hint": false
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.026,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.9,
+            "latency_ms": 0.015,
+            "script_bn_ratio": 0.18,
+            "banglish_hits": 7,
+            "english_hits": 2,
+            "tags": [
+              "script_bn",
+              "script_latn",
+              "has_product_en"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.863,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 4.603,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 2.189,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "mix_web_task",
+      "total_latency_ms": 6.974,
+      "accuracy": {
+        "lang": true,
+        "route_hint": false
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.044,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.87,
+            "latency_ms": 0.014,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 4,
+            "english_hits": 2,
+            "tags": [
+              "script_latn",
+              "has_product_en"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.152,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 4.27,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 1.508,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "test_agents_legacy_1",
+      "total_latency_ms": 8.464,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.019,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.95,
+            "latency_ms": 0.011,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 5,
+            "english_hits": 0,
+            "tags": [
+              "script_latn"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 0.964,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 5.832,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 1.649,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "case_id": "test_agents_legacy_2",
+      "total_latency_ms": 7.246,
+      "accuracy": {
+        "lang": true,
+        "route_hint": true
+      },
+      "steps": [
+        {
+          "name": "lang_detect",
+          "latency_ms": 0.027,
+          "ok": true,
+          "detail": {
+            "lang": "mix",
+            "confidence": 0.87,
+            "latency_ms": 0.016,
+            "script_bn_ratio": 0.0,
+            "banglish_hits": 4,
+            "english_hits": 1,
+            "tags": [
+              "script_latn",
+              "has_product_en"
+            ]
+          }
+        },
+        {
+          "name": "route_hint",
+          "latency_ms": 1.077,
+          "ok": true,
+          "detail": {
+            "hint": "commerce"
+          }
+        },
+        {
+          "name": "tool_catalog",
+          "latency_ms": 4.456,
+          "ok": true,
+          "detail": {
+            "available": 0,
+            "unavailable": 0
+          }
+        },
+        {
+          "name": "template_merge",
+          "latency_ms": 1.686,
+          "ok": true,
+          "detail": {
+            "profiles": [
+              "default",
+              "ecommerce",
+              "formal",
+              "youth"
+            ],
+            "base_style": "friendly",
+            "overlay_id": "bakery_mirpur_custom",
+            "overlay_packs": [
+              "commerce",
+              "support",
+              "wma",
+              "image"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

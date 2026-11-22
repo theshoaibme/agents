@@ -1,0 +1,20 @@
+{
+  "business_name": "Merchant Partner",
+  "business_tagline": "Official Online Store",
+  "store_locations": "Main Hub, Dhaka",
+  "operating_hours": "09:00 AM – 10:00 PM (Daily)",
+  "support_phone": "+880 1700-000000",
+  "support_email": "support@merchant.com",
+  "delivery_fee_inside": 60.0,
+  "delivery_fee_outside": 120.0,
+  "return_policy": "7-day standard replacement guarantee for unopened products",
+  "currency": "BDT",
+  "wholesale_threshold": 50,
+  "mfs_accounts": "bKash & Nagad available upon checkout",
+  "default_lead_time_days": 5,
+  "safety_stock_days": 3,
+  "operating_market": "Bangladesh",
+  "max_discount_percent": 15,
+  "max_auto_refund_limit": 1000.0,
+  "custom_instructions": null
+}

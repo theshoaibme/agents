@@ -1,0 +1,31 @@
+# Mirrors docs/integrations-google-catalog.md — enable per tenant entitlement
+version: 1
+doc_catalog: "../docs/integrations-google-catalog.md"
+connectors:
+  - { id: google_oauth, enabled: true, p0: true }
+  - { id: gmail, enabled: true, p0: true }
+  - { id: google_drive, enabled: true, p0: true }
+  - { id: google_sheets, enabled: true, p0: true }
+  - { id: google_docs, enabled: false, p0: false }
+  - { id: google_slides, enabled: false }
+  - { id: google_forms, enabled: false }
+  - { id: google_calendar, enabled: true, p0: true }
+  - { id: google_meet, enabled: false }
+  - { id: google_chat, enabled: false }
+  - { id: google_people, enabled: false }
+  - { id: google_keep, enabled: false }
+  - { id: google_tasks, enabled: false }
+  - { id: google_sites, enabled: false }
+  - { id: google_analytics, enabled: false, p0: true }
+  - { id: google_search_console, enabled: false, p0: true }
+  - { id: google_business_profile, enabled: false, p0: true }
+  - { id: youtube_data, enabled: false, p0: true }
+  - { id: youtube_live, enabled: false, p0: true }
+  - { id: google_maps_platform, enabled: false, p0: true }
+  - { id: google_places, enabled: false }
+  - { id: google_ads, enabled: false, p0: true }
+  - { id: google_merchant_center, enabled: false, p0: true }
+  - { id: google_gemini, enabled: false }
+  - { id: vertex_ai, enabled: false }
+  - { id: firebase, enabled: false }
+# Full product matrix remains in the docs catalog; this file gates runtime enablement.

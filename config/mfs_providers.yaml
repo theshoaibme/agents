@@ -1,0 +1,28 @@
+version: 1
+# mode: stub | sandbox | live — live off by default
+default_mode: stub
+trx_id_pattern: "^[A-Za-z0-9]{8,12}$"
+currency: BDT
+
+providers:
+  bkash:
+    enabled: true
+    mode: stub
+    base_url_env: BKASH_API_BASE
+    api_key_env: BKASH_APP_KEY
+    api_secret_env: BKASH_APP_SECRET
+    sandbox_path: /v1.2.0-beta/tokenized/payment/search/trx
+  nagad:
+    enabled: true
+    mode: stub
+    base_url_env: NAGAD_API_BASE
+    api_key_env: NAGAD_MERCHANT_ID
+    api_secret_env: NAGAD_PRIVATE_KEY
+    sandbox_path: /api/dfs/verify/payment
+  rocket:
+    enabled: true
+    mode: stub
+    base_url_env: ROCKET_API_BASE
+    api_key_env: ROCKET_MERCHANT_ID
+    api_secret_env: ROCKET_API_SECRET
+    sandbox_path: /api/v1/transaction/verify

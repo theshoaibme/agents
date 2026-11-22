@@ -1,0 +1,63 @@
+# Compact Banglish / BD chat lexicon (extend via overlays; sourced from docs few-shots)
+banglish:
+  - bhai
+  - bhaiya
+  - apu
+  - apni
+  - apnar
+  - amar
+  - ami
+  - tumi
+  - koto
+  - dam
+  - ache
+  - asbe
+  - ase
+  - nai
+  - nibo
+  - pathate
+  - pathiye
+  - dibo
+  - diben
+  - den
+  - kothay
+  - kobe
+  - ki
+  - ta
+  - ti
+  - e
+  - te
+  - er
+  - lagbe
+  - hobe
+  - thik
+  - ache
+  - ekdom
+  - accha
+  - dhonnobad
+  - assalamu
+  - alaikum
+  - bolchhilam
+  - bolchen
+  - nagad
+  - rocket
+  - pathao
+  - steadfast
+
+english_hints:
+  - price
+  - refund
+  - delivery
+  - tracking
+  - order
+  - size
+  - color
+  - stock
+  - payment
+  - website
+  - facebook
+  - package
+  - never
+  - arrived
+  - want
+

@@ -1,0 +1,21 @@
+profile_id: formal
+display_name: "Professional / formal"
+response_style: professional
+reply_delay_seconds: 2
+reply_profile: system
+voice:
+  accent: bn-BD
+  speed: 0.95
+  language_policy: bn
+  transcription: true
+model_ref: default_reasoning
+default_response: "ধন্যবাদ। আপনার অনুরোধটি পর্যালোচনা করে শীঘ্রই জানাব।"
+custom_response: ""
+enabled_packs: [support, commerce]
+terminal:
+  enabled: false
+  allowlist: []
+wma:
+  enabled: false
+  allowed_domains: []
+entity_create_allowlist: [ticket, appointment]

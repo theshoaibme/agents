@@ -1,0 +1,28 @@
+# Customization profile schema — base templates + optional overlays
+version: 1
+fields:
+  profile_id: { type: string, required: true }
+  display_name: { type: string }
+  response_style: { type: enum, values: [professional, friendly, casual, vip] }
+  reply_delay_seconds: { type: number, min: 0, max: 120 }
+  reply_profile: { type: enum, values: [system, page, custom] }
+  voice:
+    accent: { type: string }
+    speed: { type: number, min: 0.5, max: 2.0 }
+    language_policy: { type: enum, values: [match_user, bn, en, mix] }
+    transcription: { type: boolean }
+  model_ref: { type: string }
+  default_response: { type: string }
+  custom_response: { type: string }
+  enabled_packs: { type: list }
+  terminal:
+    enabled: { type: boolean }
+    allowlist: { type: list }
+  wma:
+    enabled: { type: boolean }
+    allowed_domains: { type: list }
+  entity_create_allowlist: { type: list }
+
+merge_rules:
+  # overlays win on scalar fields; lists are unioned; nested maps deep-merged
+  strategy: deep_merge_overlay_wins

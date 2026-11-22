@@ -1,0 +1,21 @@
+profile_id: youth
+display_name: "Casual / youth Banglish"
+response_style: casual
+reply_delay_seconds: 1
+reply_profile: page
+voice:
+  accent: banglish
+  speed: 1.1
+  language_policy: mix
+  transcription: true
+model_ref: default_fast
+default_response: "Accha, ektu check kore bolchi!"
+custom_response: ""
+enabled_packs: [commerce, support, wma]
+terminal:
+  enabled: false
+  allowlist: []
+wma:
+  enabled: true
+  allowed_domains: []
+entity_create_allowlist: [lead]

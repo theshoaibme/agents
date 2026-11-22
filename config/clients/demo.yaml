@@ -1,0 +1,28 @@
+client_id: demo
+display_name: "Demo Merchant"
+profile_template: ecommerce
+profile_overlay: example_custom
+enabled_channels:
+  - whatsapp
+  - messenger
+  - webchat
+  - telegram
+enabled_google:
+  - google_oauth
+  - google_sheets
+  - google_drive
+  - gmail
+agents:
+  - orchestrator
+  - commerce
+  - support
+  - wma
+voice:
+  speed: 1.0
+  language_policy: match_user
+  accent: banglish
+  transcription: true
+terminal:
+  enabled: false
+wma:
+  enabled: true

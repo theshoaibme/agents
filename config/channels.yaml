@@ -1,0 +1,25 @@
+# Mirrors docs/channels-realtime-messaging-catalog.md — adapter enablement per deploy
+version: 1
+channels:
+  - { id: whatsapp, realtime: true, enabled: true }
+  - { id: messenger, realtime: true, enabled: true }
+  - { id: facebook_comments, realtime: true, enabled: true }
+  - { id: instagram, realtime: true, enabled: true }
+  - { id: telegram, realtime: true, enabled: true }
+  - { id: webchat, realtime: true, enabled: true }
+  - { id: email, realtime: false, enabled: true }
+  - { id: sms, realtime: true, enabled: true }
+  - { id: linkedin, realtime: true, enabled: false }
+  - { id: x_twitter, realtime: true, enabled: false }
+  - { id: tiktok, realtime: true, enabled: false }
+  - { id: youtube, realtime: true, enabled: false }
+  - { id: slack, realtime: true, enabled: false }
+  - { id: discord, realtime: true, enabled: false }
+  - { id: teams, realtime: true, enabled: false }
+  - { id: viber, realtime: true, enabled: false }
+  - { id: line, realtime: true, enabled: false }
+  - { id: wechat, realtime: true, enabled: false }
+  - { id: apple_business_chat, realtime: true, enabled: false }
+  - { id: google_business_messages, realtime: true, enabled: false }
+  - { id: phone_sip, realtime: true, enabled: false }
+doc_catalog: "../docs/channels-realtime-messaging-catalog.md"

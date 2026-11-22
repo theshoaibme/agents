@@ -1,0 +1,16 @@
+providers:
+  local:
+    enabled: true
+    description: "Process-local jam sandbox (macOS-friendly)"
+  docker:
+    enabled: true
+    image: "mcr.microsoft.com/playwright:v1.48.0-jammy"
+    network: "none"
+  gvisor:
+    enabled: false
+    runtime: "runsc"
+    requires: ["linux"]
+  firecracker:
+    enabled: false
+    requires: ["linux", "kvm"]
+default_provider: "local"

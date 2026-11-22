@@ -1,0 +1,319 @@
+# Extended tool catalog — all modules load dynamically; no behavior hardcoded in registry
+defaults:
+  core_api_env: "CORE_API_URL"
+  timeout_seconds: 15
+  require_confirm_destructive: true
+
+tools:
+  # --- Portal dynamic CRUD (roles, clients, agents, …) ---
+  portal_crud:
+    module: tools.ext.portal_crud
+    function: portal_crud
+    category: portal
+    destructive: true
+    requires_confirm: false
+    description: >
+      Create/read/update/delete portal resources the messaging user may access
+      (roles, clients, agents). Pass resource + action + payload; destructive
+      ops need confirmed=true after Yes/No. Never soft-refuse roles/permissions.
+    parameters:
+      type: object
+      additionalProperties: true
+      required: [resource, action]
+      properties:
+        resource:
+          type: string
+          description: roles | clients | agents
+        action:
+          type: string
+          description: list | get | create | update | delete | sync_permissions
+        id:
+          description: Resource id or name for get/update/delete
+        payload:
+          type: object
+        confirmed:
+          type: boolean
+        tenant_id:
+          type: string
+        user_id:
+          description: Messaging user id (also injected from session)
+  portal_capabilities:
+    module: tools.ext.portal_crud
+    function: portal_capabilities
+    category: portal
+    destructive: false
+    permission: portal_chat_agent.use
+    description: List portal_crud operations allowed for the messaging user.
+
+  # --- Pages management ---
+  pages_list:
+    module: tools.ext.pages
+    function: pages_list
+    category: pages
+    destructive: false
+  pages_get:
+    module: tools.ext.pages
+    function: pages_get
+    category: pages
+    destructive: false
+  pages_update:
+    module: tools.ext.pages
+    function: pages_update
+    category: pages
+    destructive: true
+    requires_confirm: true
+
+  # --- Scraping ---
+  scrape_url:
+    module: tools.ext.scrape
+    function: scrape_url
+    category: scrape
+    destructive: false
+  scrape_extract:
+    module: tools.ext.scrape
+    function: scrape_extract
+    category: scrape
+    destructive: false
+
+  # --- Querying ---
+  query_api:
+    module: tools.ext.query
+    function: query_api
+    category: query
+    destructive: false
+  query_records:
+    module: tools.ext.query
+    function: query_records
+    category: query
+    destructive: false
+
+  # --- Extract pipeline (db_readonly → api_fetch → mcp fallback) ---
+  extract_data:
+    module: tools.extract.pipeline
+    function: extract_data
+    category: extract
+    destructive: false
+    description: >
+      Prefer this for data extraction. Runs YAML stages in order:
+      allowlisted read-only DB named query, then direct API fetch,
+      then MCP as last fallback. Do not call mcp_call_tool first.
+    parameters:
+      type: object
+      additionalProperties: true
+      properties:
+        query_name:
+          type: string
+          description: Named db_readonly query from extract_pipeline.yaml
+        resource:
+          type: string
+          description: Named API resource (orders, products, …)
+        path:
+          type: string
+          description: Allowlisted API path if not using resource/query_name
+        params:
+          type: object
+        filters:
+          type: object
+        mcp_tool:
+          type: string
+          description: MCP tool name used only if DB+API miss
+        tenant_id:
+          type: string
+
+  # --- Product inquiry follow-up ---
+  schedule_inquiry_followup:
+    module: tools.ext.followup
+    function: schedule_inquiry_followup
+    category: followup
+    destructive: false
+    description: Schedule same-channel reminder after product inquiry (window from client config).
+  cancel_inquiry_followup:
+    module: tools.ext.followup
+    function: cancel_inquiry_followup
+    category: followup
+    destructive: false
+  dispatch_inquiry_followups:
+    module: tools.ext.followup
+    function: dispatch_inquiry_followups
+    category: followup
+    destructive: false
+
+  # --- MCP protocol (fallback — prefer extract_data) ---
+  mcp_list_tools:
+    module: tools.ext.mcp_client
+    function: mcp_list_tools
+    category: mcp
+    destructive: false
+  mcp_call_tool:
+    module: tools.ext.mcp_client
+    function: mcp_call_tool
+    category: mcp
+    destructive: true
+    requires_confirm: true
+    description: >
+      MCP fallback only. Prefer extract_data which tries DB/API first.
+      Use mcp_call_tool directly only when extract_data is unavailable.
+
+
+  # --- Connections / integrations ---
+  connections_list:
+    module: tools.ext.connections
+    function: connections_list
+    category: connections
+    destructive: false
+  connections_test:
+    module: tools.ext.connections
+    function: connections_test
+    category: connections
+    destructive: false
+  connections_sync:
+    module: tools.ext.connections
+    function: connections_sync
+    category: connections
+    destructive: true
+    requires_confirm: true
+
+  # --- Portal catalog gaps ---
+  search_knowledge_base:
+    module: tools.ext.kb
+    function: search_knowledge_base
+    category: retrieval
+    destructive: false
+  generate_payment_link:
+    module: tools.ext.pay
+    function: generate_payment_link
+    category: finance
+    destructive: true
+    requires_confirm: true
+  create_lead_entry:
+    module: tools.ext.crm_ext
+    function: create_lead_entry
+    category: sales
+    destructive: true
+    requires_confirm: true
+  facebook_send_message:
+    module: tools.ext.social
+    function: facebook_send_message
+    category: social
+    destructive: true
+    requires_confirm: true
+  make_voice_call:
+    module: tools.ext.voice
+    function: make_voice_call
+    category: voice
+    destructive: true
+    requires_confirm: true
+  call_sim_start:
+    module: tools.ext.call_sim
+    function: call_sim_start
+    category: voice
+    destructive: false
+    description: Start local dual-side CallSim (text-first). Prefetch order facts into context.
+  call_sim_utter:
+    module: tools.ext.call_sim
+    function: call_sim_utter
+    category: voice
+    destructive: false
+    description: Send customer utterance into CallSim; returns fast-path or edge reply + latency_ms.
+  call_sim_hangup:
+    module: tools.ext.call_sim
+    function: call_sim_hangup
+    category: voice
+    destructive: false
+  prefetch_call_context:
+    module: tools.ext.call_sim
+    function: prefetch_call_context
+    category: voice
+    destructive: false
+    description: Prefetch order/CRM once for CallContext (MCP/Core or demo fixture).
+  local_stt:
+    module: tools.ext.voice_local
+    function: local_stt
+    category: voice
+    destructive: false
+  local_tts:
+    module: tools.ext.voice_local
+    function: local_tts
+    category: voice
+    destructive: false
+  book_appointment:
+    module: tools.ext.crm_ext
+    function: book_appointment
+    category: sales
+    destructive: true
+    requires_confirm: true
+
+  # --- Cloudflare Code Mode (orchestrates BMS MCP in an isolate) ---
+  codemode_status:
+    module: tools.ext.codemode
+    function: codemode_status
+    category: mcp
+    destructive: false
+    description: >
+      Check whether Cloudflare Code Mode is enabled and return limits.
+  codemode_run:
+    module: tools.ext.codemode
+    function: codemode_run
+    category: mcp
+    destructive: true
+    requires_confirm: true
+    description: >
+      Run a JavaScript orchestration plan against BMS MCP tools inside Cloudflare
+      Code Mode. Prefer progressive discovery via codemode.search/describe inside
+      the plan. Do not use Promise.all on connector calls. Default tool loops are
+      unchanged unless this tool is invoked.
+
+  # --- Terminal sandbox (optional pack) ---
+  sandbox_exec:
+    module: tools.ext.shell
+    function: sandbox_exec
+    category: terminal
+    destructive: true
+    requires_confirm: true
+
+  # --- Rust parity for Python registry ---
+  search_catalog:
+    module: tools.ext.catalog
+    function: search_catalog
+    category: catalog
+    destructive: false
+  check_availability:
+    module: tools.ext.catalog
+    function: check_availability
+    category: catalog
+    destructive: false
+  get_order_status:
+    module: tools.ext.orders
+    function: get_order_status
+    category: support
+    destructive: false
+  get_customer_crm:
+    module: tools.ext.crm_ext
+    function: get_customer_crm
+    category: crm
+    destructive: false
+  calculate_courier_charge:
+    module: tools.ext.logistics
+    function: calculate_courier_charge
+    category: logistics
+    destructive: false
+  calculate_shipping_rates:
+    module: tools.ext.logistics
+    function: calculate_shipping_rates
+    category: logistics
+    destructive: false
+  validate_address:
+    module: tools.business_tools
+    function: parse_bangladesh_address
+    category: logistics
+    destructive: false
+  query_order_status:
+    module: tools.ext.orders
+    function: get_order_status
+    category: support
+    destructive: false
+  check_inventory:
+    module: tools.business_tools
+    function: lookup_product_stock
+    category: operations
+    destructive: false

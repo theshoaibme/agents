@@ -1,0 +1,29 @@
+id: order_followup
+name: Order Follow-up
+direction: outbound
+accent: bn-BD
+tone: professional
+persona_mode: professional
+goal: Follow up on pending order or payment screenshot.
+allowed_intents:
+  - confirm
+  - cancel
+  - callback
+  - faq_when
+  - escalate
+forbidden_topics:
+  - otp
+  - bank_password
+opening_bn: "Assalamu Alaikum, {{merchant_name}} theke. Apnar order {{order_id}} niye ektu kotha chilo."
+opening_en: "Hello from {{merchant_name}} regarding order {{order_id}}."
+scripts:
+  confirm_bn: "Dhonnobad, note kore nilam. Order {{order_id}} process e thakbe."
+  confirm_en: "Thanks — order {{order_id}} stays in process."
+  cancel_bn: "Bujhechi, order {{order_id}} cancel request nicchi."
+  cancel_en: "Understood — taking cancel request for {{order_id}}."
+  callback_bn: "Thik ache, pore abar call korbo."
+  callback_en: "Okay, we'll call you back later."
+  faq_when_bn: "Status update SMS e peye jaben. Ar kichu lage?"
+  faq_when_en: "You'll get a status SMS. Anything else?"
+  escalate_bn: "Ami support team e transfer korchi."
+  escalate_en: "Transferring you to support."
